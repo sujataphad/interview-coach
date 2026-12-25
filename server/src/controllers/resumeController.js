@@ -20,13 +20,13 @@ export const parseResume = async (req, res) => {
     }
 
     // 2. Call Gemini API for structured JSON output
-    const response = await ai.models.generateContent({
-      model: 'gemini-3.5-flash',
-      contents: RESUME_PARSER_PROMPT(rawText),
-      config: {
-        responseMimeType: 'application/json',
-      },
-    });
+    const response = await generateWithRetry({
+  model: 'gemini-3.5-flash-lite',
+  contents: RESUME_PARSER_PROMPT(rawText),
+  config: {
+    responseMimeType: 'application/json',
+  },
+});
 
     const parsedProfile = JSON.parse(response.text);
 
