@@ -65,7 +65,7 @@ export default function ProgressChart({ sessions }: ProgressChartProps) {
                 border: '1px solid #e2e8f0',
                 fontSize: '12px',
               }}
-              formatter={(value: number, name: string) => [`${value}/10`, name]}
+              formatter={(value, name) => [`${value ?? 0}/10`, name ?? '']}
               labelFormatter={(label, payload) => {
                 const level = payload?.[0]?.payload?.comfortLevel;
                 return `${label}${level ? ` · Cam Level ${level}` : ''}`;

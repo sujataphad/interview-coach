@@ -1,3 +1,20 @@
+export interface ParsedProject {
+  name: string;
+  techStack: string[];
+  keyFeatures: string[];
+  likelyWeakPoints: string[];
+}
+
+export interface ResumeProfile {
+  candidateName: string;
+  targetRole: string;
+  coreSkills: string[];
+  projects: ParsedProject[];
+  suggestedInterviewTopics: string[];
+}
+
+export type ComfortLevel = 1 | 2 | 3;
+
 export interface TranscriptTurn {
   question: string;
   userAnswer: string;
